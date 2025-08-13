@@ -1,0 +1,138 @@
+<div class="min-h-screen bg-gray-50 flex flex-col items-center justify-center p-4">
+  <!-- Header -->
+  <div class="w-full max-w-4xl mb-8">
+    <div class="flex items-center justify-between mb-6">
+      <button mat-icon-button (click)="goBack()" class="hover:bg-purple-50">
+        <mat-icon>arrow_back</mat-icon>
+      </button>
+      <h1 class="text-display font-bold text-gray-900">Upload PDF Document</h1>
+      <div></div> <!-- Spacer for centering -->
+    </div>
+    <p class="text-body text-gray-600 text-center max-w-2xl mx-auto">
+      Upload your PDF document to start viewing and chatting with AI about its content.
+    </p>
+  </div>
+
+  <!-- Upload Area -->
+  <div class="w-full max-w-2xl">
+    <mat-card class="bg-white rounded-2xl shadow-lg border border-gray-100 p-8 text-center">
+      <!-- Drag & Drop Area -->
+      <div
+        class="border-2 border-dashed rounded-2xl p-12 transition-all duration-300 cursor-pointer"
+        [class.border-purple-500]="isDragOver"
+        [class.bg-purple-50]="isDragOver"
+        [class.border-gray-300]="!isDragOver"
+        (dragover)="onDragOver($event)"
+        (dragleave)="onDragLeave($event)"
+        (drop)="onDrop($event)"
+        (click)="fileInput.click()">
+
+        <!-- Upload Icon -->
+        <div class="mb-6">
+          <mat-icon class="text-6xl text-purple-500 mb-4">cloud_upload</mat-icon>
+        </div>
+
+        <!-- Upload Text -->
+        <div class="mb-6" *ngIf="!selectedFile">
+          <h3 class="text-2xl font-semibold text-gray-800 mb-2">
+            Drag & drop your PDF here
+          </h3>
+          <p class="text-lg text-gray-600 mb-4">
+            or click to browse files
+          </p>
+          <p class="text-sm text-gray-600">
+            Supports: PDF files up to 50MB
+          </p>
+        </div>
+
+        <!-- Selected File Info -->
+        <div class="mb-6" *ngIf="selectedFile && !isUploading">
+          <mat-icon class="text-4xl text-green-500 mb-2">check_circle</mat-icon>
+          <h3 class="text-2xl font-semibold text-gray-800 mb-2">
+            File Selected
+          </h3>
+          <p class="text-lg text-gray-600 mb-2">
+            {{ selectedFile.name }}
+          </p>
+          <p class="text-sm text-gray-600">
+            {{ (selectedFile.size / 1024 / 1024) | number:'1.1-1' }} MB
+          </p>
+        </div>
+
+        <!-- Upload Progress -->
+        <div class="mb-6" *ngIf="isUploading">
+          <mat-icon class="text-4xl text-purple-500 mb-2 animate-spin">sync</mat-icon>
+          <h3 class="text-2xl font-semibold text-gray-800 mb-4">
+            Uploading...
+          </h3>
+          <mat-progress-bar
+            mode="determinate"
+            [value]="uploadProgress"
+            class="mb-2">
+          </mat-progress-bar>
+          <p class="text-sm text-gray-600">
+            {{ uploadProgress }}% complete
+          </p>
+        </div>
+
+        <!-- Hidden File Input -->
+        <input
+          type="file"
+          accept=".pdf"
+          (change)="onFileSelected($event)"
+          #fileInput
+          style="display: none"
+        />
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="flex gap-4 justify-center mt-8" *ngIf="selectedFile && !isUploading">
+        <button mat-stroked-button (click)="removeFile()" class="border-purple-500 text-purple-500 hover:bg-purple-50">
+          <mat-icon class="mr-2">delete</mat-icon>
+          Remove File
+        </button>
+        <button mat-raised-button (click)="uploadFile()" class="bg-purple-600 text-white hover:bg-purple-700">
+          <mat-icon class="mr-2">upload</mat-icon>
+          Upload & Continue
+        </button>
+      </div>
+
+      <!-- Browse Button -->
+      <div class="mt-6" *ngIf="!selectedFile">
+        <button mat-raised-button (click)="fileInput.click()" class="bg-purple-600 text-white hover:bg-purple-700">
+          <mat-icon class="mr-2">folder_open</mat-icon>
+          Browse Files
+        </button>
+      </div>
+    </mat-card>
+  </div>
+
+  <!-- Features Preview -->
+  <div class="w-full max-w-4xl mt-12">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="text-center p-6">
+        <mat-icon class="text-3xl text-purple-500 mb-3">visibility</mat-icon>
+        <h4 class="text-xl font-semibold text-gray-800 mb-2">Advanced Viewer</h4>
+        <p class="text-sm text-gray-600">
+          High-quality PDF rendering with zoom, search, and navigation
+        </p>
+      </div>
+
+      <div class="text-center p-6">
+        <mat-icon class="text-3xl text-purple-500 mb-3">chat</mat-icon>
+        <h4 class="text-xl font-semibold text-gray-800 mb-2">AI Chat</h4>
+        <p class="text-sm text-gray-600">
+          Ask questions and get intelligent responses about your document
+        </p>
+      </div>
+
+      <div class="text-center p-6">
+        <mat-icon class="text-3xl text-purple-500 mb-3">search</mat-icon>
+        <h4 class="text-xl font-semibold text-gray-800 mb-2">Smart Search</h4>
+        <p class="text-sm text-gray-600">
+          Find information quickly with AI-powered search capabilities
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
