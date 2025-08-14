@@ -50,14 +50,12 @@ export class NavigationComponent implements OnInit {
   constructor(private router: Router) {}
 
   ngOnInit() {
-    // Track current route
     this.router.events
       .pipe(filter(event => event instanceof NavigationEnd))
       .subscribe((event: NavigationEnd) => {
         this.currentRoute = event.url;
       });
 
-    // Set initial route
     this.currentRoute = this.router.url;
   }
 

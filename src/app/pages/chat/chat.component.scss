@@ -1,172 +1,114 @@
 .simple-chat-layout {
-  height: 100vh;
-  display: flex;
-  flex-direction: column;
-  background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 50%, #16213e 100%);
-  position: relative;
-  overflow: hidden;
+  @apply h-screen flex flex-col relative overflow-hidden;
+  background: var(--gradient-primary);
 
   &::before {
     content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
+    @apply absolute inset-0 pointer-events-none;
     background:
       radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
       radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.15) 0%, transparent 50%),
       radial-gradient(circle at 40% 40%, rgba(120, 219, 255, 0.1) 0%, transparent 50%);
-    pointer-events: none;
   }
 }
 
 .chat-header {
-  background: rgba(255, 255, 255, 0.1);
-  backdrop-filter: blur(20px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
-  padding: 1.5rem 2rem;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
-  position: relative;
-  z-index: 10;
+  @apply bg-white/10 backdrop-blur-xl border-b border-white/20
+         px-8 py-6 shadow-dark relative z-10;
 }
 
 .document-info {
-  display: flex;
-  align-items: center;
-  gap: 1rem;
+  @apply flex items-center gap-4;
 }
 
 .document-icon {
-  width: 48px;
-  height: 48px;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  border-radius: 12px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: white;
+  @apply w-12 h-12 rounded-xl flex items-center justify-center text-white;
+  background: var(--gradient-accent);
   box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
 }
 
 .document-details {
   h1 {
-    font-size: 1.25rem;
-    font-weight: 600;
-    color: white;
-    margin: 0 0 0.25rem 0;
+    @apply text-xl font-semibold text-white m-0 mb-1;
   }
 
   p {
-    font-size: 0.875rem;
-    color: rgba(255, 255, 255, 0.7);
-    margin: 0;
+    @apply text-sm text-white/70 m-0;
   }
 }
 
 .main-content {
-  flex: 1;
-  display: flex;
-  overflow: hidden;
-  position: relative;
-  z-index: 5;
-  gap: 0;
+  @apply flex-1 flex overflow-hidden relative z-[5] gap-0;
 }
 
 .chat-section {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  background: rgba(255, 255, 255, 0.05);
-  backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 20px 0 0 20px;
-  margin: 20px 0 20px 20px;
-  overflow: hidden;
+  @apply flex-1 flex flex-col bg-white/5 backdrop-blur-xl
+         border border-white/10 rounded-l-3xl
+         ml-5 my-5 overflow-hidden;
 }
 
 .pdf-section {
-  flex: 1.5;
-  background: rgba(255, 255, 255, 0.05);
-  backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 0 20px 20px 0;
-  margin: 20px 20px 20px 0;
-  overflow: hidden;
+  @apply flex-[1.5] bg-white/5 backdrop-blur-xl
+         border border-white/10 rounded-r-3xl
+         mr-5 my-5 overflow-hidden;
 }
 
 .suggestions {
-  padding: 1.5rem 2rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-  background: rgba(255, 255, 255, 0.02);
+  @apply px-8 py-6 border-b border-white/10 bg-white/[0.02];
 }
 
 .suggestions-intro {
-  margin-bottom: 1rem;
+  @apply mb-4;
 
   p {
-    color: rgba(255, 255, 255, 0.8);
-    font-size: 0.875rem;
-    margin: 0;
-    font-weight: 500;
+    @apply text-white/80 text-sm m-0 font-medium;
   }
 }
 
 .suggestion-item {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.5rem;
-  margin-bottom: 0.5rem;
-  font-size: 0.875rem;
-  color: #8b5cf6;
+  @apply flex items-start gap-2 mb-2 text-sm text-purple-500;
 
   &:last-child {
-    margin-bottom: 0;
+    @apply mb-0;
   }
 }
 
 .bullet {
-  color: #8b5cf6;
-  font-weight: bold;
-  margin-top: 0.1rem;
+  @apply text-purple-500 font-bold mt-0.5;
 }
 
 .chat-container {
-  flex: 1;
-  overflow: hidden;
+  @apply flex-1 overflow-hidden;
 }
 
-// Responsive design
 @media (max-width: 768px) {
   .main-content {
-    flex-direction: column;
+    @apply flex-col;
   }
 
   .chat-section {
-    border-right: none;
-    border-bottom: 1px solid #e2e8f0;
+    @apply border-r-0 border-b border-slate-200;
   }
 
   .chat-header {
-    padding: 1rem;
+    @apply p-4;
   }
 
   .document-details {
     h1 {
-      font-size: 1.125rem;
+      @apply text-lg;
     }
 
     p {
-      font-size: 0.8rem;
+      @apply text-xs;
     }
   }
 
   .document-icon {
-    width: 40px;
-    height: 40px;
+    @apply w-10 h-10;
   }
 
   .suggestions {
-    padding: 1rem;
+    @apply p-4;
   }
 }

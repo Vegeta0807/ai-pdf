@@ -66,7 +66,6 @@ export class LandingComponent implements OnInit, AfterViewInit, OnDestroy {
   constructor(private elementRef: ElementRef) {}
 
   ngOnInit() {
-    // Initialize intersection observer
     this.observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -83,7 +82,6 @@ export class LandingComponent implements OnInit, AfterViewInit, OnDestroy {
   }
 
   ngAfterViewInit() {
-    // Observe all elements with animate-on-scroll class
     const animatedElements = this.elementRef.nativeElement.querySelectorAll('.animate-on-scroll');
     animatedElements.forEach((element: Element) => {
       this.observer.observe(element);

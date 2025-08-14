@@ -1,107 +1,75 @@
 .upload-container {
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  padding: 2rem;
+  @apply min-h-screen flex items-center justify-center p-8 relative overflow-hidden;
+  background: var(--gradient-primary);
+
+  &::before {
+    content: '';
+    @apply absolute inset-0 pointer-events-none;
+    background:
+      radial-gradient(circle at 20% 80%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.15) 0%, transparent 50%),
+      radial-gradient(circle at 40% 40%, rgba(120, 219, 255, 0.1) 0%, transparent 50%);
+  }
 }
 
 .upload-card {
-  background: white;
-  border-radius: 16px;
-  padding: 3rem;
-  text-align: center;
+  @apply bg-white rounded-2xl max-w-lg w-full p-12 text-center relative z-10;
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
-  max-width: 500px;
-  width: 100%;
 }
 
 .upload-icon {
-  color: #8b5cf6;
-  margin-bottom: 1.5rem;
-  display: flex;
-  justify-content: center;
+  @apply text-purple-500 mb-6 flex justify-center;
 }
 
 h2 {
-  font-size: 1.5rem;
-  font-weight: 600;
-  color: #1f2937;
-  margin-bottom: 0.5rem;
+  @apply text-2xl font-semibold text-gray-800 mb-2;
 }
 
 p {
-  color: #6b7280;
-  margin-bottom: 2rem;
+  @apply text-gray-500 mb-8;
 }
 
 .drop-zone {
-  border: 2px dashed #d1d5db;
-  border-radius: 12px;
-  padding: 3rem 2rem;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  background-color: #f9fafb;
+  @apply border-2 border-dashed border-gray-300 rounded-xl
+         py-12 px-8 cursor-pointer bg-gray-50
+         transition-all duration-300 ease-out;
 
   &:hover {
-    border-color: #8b5cf6;
-    background-color: #f3f4f6;
+    @apply border-purple-500 bg-gray-100;
   }
 
   &.drag-over {
-    border-color: #8b5cf6;
-    background-color: #ede9fe;
-    transform: scale(1.02);
+    @apply border-purple-500 bg-purple-50 scale-105;
   }
 }
 
 .drop-zone-content {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1rem;
+  @apply flex-col-center gap-4;
 }
 
 .upload-icon-large {
-  color: #8b5cf6;
-  opacity: 0.6;
+  @apply text-purple-500 opacity-60;
 }
 
 .drop-text {
-  font-weight: 500;
-  color: #374151;
-  margin: 0;
+  @apply font-medium text-gray-700 m-0;
 }
 
 .file-info {
-  font-size: 0.875rem;
-  color: #9ca3af;
-  margin: 0;
+  @apply text-sm text-gray-400 m-0;
 }
 
 .file-selected {
-  margin-top: 1.5rem;
-  padding: 1rem;
-  background-color: #f0fdf4;
-  border-radius: 8px;
-  border: 1px solid #bbf7d0;
+  @apply mt-6 p-4 bg-green-50 rounded-lg border border-green-200;
 
   p {
-    color: #166534;
-    margin: 0 0 1rem 0;
-    font-weight: 500;
+    @apply text-green-800 m-0 mb-4 font-medium;
   }
 }
 
 .loading-spinner {
-  width: 24px;
-  height: 24px;
-  border: 3px solid #e5e7eb;
-  border-top: 3px solid #8b5cf6;
-  border-radius: 50%;
-  animation: spin 1s linear infinite;
-  margin: 0 auto;
+  @apply w-6 h-6 border-2 border-gray-200 border-t-purple-500
+         rounded-full animate-spin mx-auto;
 }
 
 @keyframes spin {
@@ -111,14 +79,14 @@ p {
 
 @media (max-width: 640px) {
   .upload-container {
-    padding: 1rem;
+    @apply p-4;
   }
 
   .upload-card {
-    padding: 2rem;
+    @apply p-8;
   }
 
   .drop-zone {
-    padding: 2rem 1rem;
+    @apply py-8 px-4;
   }
 }

@@ -59,7 +59,6 @@ export class ChatbotComponent implements OnInit, AfterViewInit {
   isTyping = false;
 
   ngOnInit() {
-    // Add welcome message
     this.addMessage({
       id: this.generateId(),
       content: "Hello! I'm your AI assistant. I can help you analyze and discuss your PDF documents. Upload a PDF and ask me questions about it!",
@@ -69,7 +68,6 @@ export class ChatbotComponent implements OnInit, AfterViewInit {
   }
 
   ngAfterViewInit() {
-    // Auto-resize functionality
     if (this.messageInput) {
       this.setupAutoResize();
     }
@@ -94,7 +92,6 @@ export class ChatbotComponent implements OnInit, AfterViewInit {
       return;
     }
 
-    // Add user message
     const userMessage: ChatMessage = {
       id: this.generateId(),
       content: this.currentMessage.trim(),
@@ -105,11 +102,7 @@ export class ChatbotComponent implements OnInit, AfterViewInit {
     this.addMessage(userMessage);
     const messageToSend = this.currentMessage;
     this.currentMessage = '';
-
-    // Emit event to parent component
     this.userMessageSent.emit();
-
-    // Simulate AI response
     this.simulateAIResponse(messageToSend);
   }
 
@@ -117,11 +110,8 @@ export class ChatbotComponent implements OnInit, AfterViewInit {
     this.isLoading = true;
     this.isTyping = true;
 
-    // Simulate typing delay
     setTimeout(() => {
       this.isTyping = false;
-
-      // Generate a response based on the user message
       const response = this.generateResponse(userMessage);
 
       const aiMessage: ChatMessage = {
@@ -133,13 +123,11 @@ export class ChatbotComponent implements OnInit, AfterViewInit {
 
       this.addMessage(aiMessage);
       this.isLoading = false;
-    }, 1500 + Math.random() * 1000); // Random delay between 1.5-2.5 seconds
+    }, 1500 + Math.random() * 1000);
   }
 
   private generateResponse(userMessage: string): string {
     const message = userMessage.toLowerCase();
-
-    // Simple response logic - in a real app, this would call an AI API
     if (message.includes('pdf') || message.includes('document')) {
       return "I can help you analyze PDF documents! Please upload a PDF file using the PDF viewer, and I'll be able to answer questions about its content, summarize sections, or help you find specific information.";
     } else if (message.includes('hello') || message.includes('hi')) {
@@ -155,7 +143,6 @@ export class ChatbotComponent implements OnInit, AfterViewInit {
 
   private addMessage(message: ChatMessage) {
     this.messages.push(message);
-    // Scroll to bottom after message is added
     setTimeout(() => this.scrollToBottom(), 100);
   }
 
@@ -167,7 +154,7 @@ export class ChatbotComponent implements OnInit, AfterViewInit {
   }
 
   private generateId(): string {
-    return Date.now().toString() + Math.random().toString(36).substr(2, 9);
+    return Date.now().toString() + Math.random().toString(36).substring(2, 11);
   }
 
   onKeyPress(event: KeyboardEvent) {
@@ -179,10 +166,10 @@ export class ChatbotComponent implements OnInit, AfterViewInit {
 
   clearChat() {
     this.messages = [];
-    this.ngOnInit(); // Add welcome message back
+    this.ngOnInit();
   }
 
-  trackByMessageId(index: number, message: ChatMessage): string {
+  trackByMessageId(_: number, message: ChatMessage): string {
     return message.id;
   }
 }

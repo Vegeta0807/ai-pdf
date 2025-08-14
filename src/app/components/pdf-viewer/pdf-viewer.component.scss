@@ -1,162 +1,91 @@
 .pdf-viewer-container {
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  background: transparent;
+  @apply h-full flex flex-col bg-transparent;
 }
 
 .pdf-toolbar {
-  background: rgba(255, 255, 255, 0.05);
-  backdrop-filter: blur(10px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-  padding: 12px 20px;
+  @apply bg-white/5 backdrop-blur-sm border-b border-white/10 px-5 py-3;
 }
 
 .toolbar-content {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
+  @apply flex-between gap-4;
 }
 
 .nav-controls, .zoom-controls, .toolbar-actions {
-  display: flex;
-  align-items: center;
-  gap: 8px;
+  @apply flex items-center gap-2;
 }
 
 .toolbar-btn {
-  width: 32px;
-  height: 32px;
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: 8px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: rgba(255, 255, 255, 0.8);
-  cursor: pointer;
-  transition: all 0.3s ease;
+  @apply w-8 h-8 bg-white/10 border border-white/20 rounded-lg
+         flex-center text-white/80 cursor-pointer
+         transition-all duration-300 ease-out;
 
   &:hover:not(:disabled) {
-    background: rgba(255, 255, 255, 0.2);
-    color: white;
+    @apply bg-white/20 text-white;
     transform: translateY(-1px);
   }
 
   &:disabled {
-    opacity: 0.4;
-    cursor: not-allowed;
+    @apply opacity-40 cursor-not-allowed;
   }
 
   mat-icon {
-    font-size: 18px;
-    width: 18px;
-    height: 18px;
+    @apply text-lg w-[18px] h-[18px];
   }
 }
 
 .page-info, .zoom-info {
-  color: rgba(255, 255, 255, 0.8);
-  font-size: 13px;
-  font-weight: 500;
-  min-width: 60px;
-  text-align: center;
+  @apply text-white/80 text-sm font-medium min-w-[60px] text-center;
 }
 
 .pdf-content {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
+  @apply flex-1 flex flex-col overflow-hidden;
 }
 
 .debug-info {
-  background: #f3f4f6;
-  padding: 10px;
-  margin: 10px;
-  border-radius: 4px;
-  font-size: 12px;
-  border: 2px solid #ef4444;
+  @apply bg-gray-100 p-2.5 m-2.5 rounded border-2 border-red-500 text-xs;
 
   p {
-    margin: 2px 0;
-    color: #374151;
+    @apply my-0.5 text-gray-700;
   }
 }
 
 .simple-pdf-display {
-  flex: 1;
-  width: 100%;
-  padding: 20px;
+  @apply flex-1 w-full p-5;
 
   iframe {
-    width: 100%;
-    height: calc(100vh - 200px);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    border-radius: 12px;
-    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    @apply w-full h-[calc(100vh-200px)] border border-white/20 rounded-xl shadow-dark;
   }
 }
 
 .upload-state, .error-state {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  padding: 40px 20px;
-  color: rgba(255, 255, 255, 0.8);
+  @apply flex-col-center text-center py-10 px-5 text-white/80;
 }
 
 .upload-content {
-  max-width: 300px;
+  @apply max-w-xs;
 }
 
 .upload-icon {
-  width: 80px;
-  height: 80px;
-  background: rgba(255, 255, 255, 0.1);
-  border: 2px dashed rgba(255, 255, 255, 0.3);
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin: 0 auto 20px;
+  @apply w-20 h-20 bg-white/10 border-2 border-dashed border-white/30
+         rounded-full flex-center mx-auto mb-5;
 
   mat-icon {
-    font-size: 36px;
-    width: 36px;
-    height: 36px;
-    color: rgba(255, 255, 255, 0.6);
+    @apply text-4xl w-9 h-9 text-white/60;
   }
 }
 
 .upload-state h3 {
-  color: white;
-  font-size: 18px;
-  font-weight: 600;
-  margin: 0 0 8px 0;
+  @apply text-white text-lg font-semibold m-0 mb-2;
 }
 
 .upload-state p {
-  color: rgba(255, 255, 255, 0.7);
-  font-size: 14px;
-  margin: 0 0 24px 0;
+  @apply text-white/70 text-sm m-0 mb-6;
 }
 
 .upload-btn, .retry-btn {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  border: none;
-  border-radius: 12px;
-  padding: 12px 24px;
-  color: white;
-  font-weight: 600;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  display: flex;
-  align-items: center;
-  gap: 8px;
+  @apply bg-gradient-to-r from-purple-600 to-purple-700 border-0 rounded-xl
+         px-6 py-3 text-white font-semibold cursor-pointer
+         transition-all duration-300 ease-out flex items-center gap-2;
 
   &:hover {
     transform: translateY(-2px);
@@ -164,55 +93,42 @@
   }
 
   mat-icon {
-    font-size: 18px;
-    width: 18px;
-    height: 18px;
+    @apply text-lg w-[18px] h-[18px];
   }
 }
 
 .error-state {
   mat-icon {
-    font-size: 48px;
-    width: 48px;
-    height: 48px;
-    color: #ef4444;
-    margin-bottom: 16px;
+    @apply text-5xl w-12 h-12 text-red-500 mb-4;
   }
 
   p {
-    color: #6b7280;
-    font-size: 14px;
-    margin-bottom: 20px;
+    @apply text-gray-500 text-sm mb-5;
   }
 }
 
-// Responsive adjustments
 @media (max-width: 768px) {
   .toolbar-content {
-    flex-direction: column;
-    gap: 12px;
+    @apply flex-col gap-3;
   }
 
   .nav-controls, .zoom-controls, .toolbar-actions {
-    justify-content: center;
+    @apply justify-center;
   }
 
   .pdf-display {
-    padding: 8px;
+    @apply p-2;
   }
 
   .upload-state, .error-state {
-    padding: 20px 16px;
+    @apply py-5 px-4;
   }
 
   .upload-icon {
-    width: 60px;
-    height: 60px;
+    @apply w-16 h-16;
 
     mat-icon {
-      font-size: 28px;
-      width: 28px;
-      height: 28px;
+      @apply text-3xl w-7 h-7;
     }
   }
 }
